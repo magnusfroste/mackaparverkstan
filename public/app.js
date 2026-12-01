@@ -11,11 +11,24 @@
 
   // Anonyma siffror till skolappar.org (kotten.js) – appen fungerar utan.
   // app.js körs medan sidan läses in, före kotten.js (defer): det som rapporteras då
-  // (första banans round_start och level) väntar tills sidan är inläst.
+  // (första banans round_start och level) väntar tills sidan är inläst – och, när
+  // startskärmen visas, tills barnet trycker Spela.
+  let väntar = document.readyState === "loading" ? [] : null;
   const rapport = (namn, värde) => {
-    if (window.skolappar || document.readyState !== "loading") return window.skolappar?.event(namn, värde);
-    document.addEventListener("DOMContentLoaded", () => window.skolappar?.event(namn, värde));
+    if (väntar) return void väntar.push([namn, värde]);
+    window.skolappar?.event(namn, värde);
   };
+  if (väntar) {
+    document.addEventListener("DOMContentLoaded", () => {
+      const släpp = () => {
+        const kö = väntar;
+        väntar = null;
+        kö.forEach(([namn, värde]) => rapport(namn, värde));
+      };
+      if (document.getElementById("startskarm")) document.addEventListener("startskarm:spela", släpp, { once: true });
+      else släpp();
+    });
+  }
 
   let KANON_FART = 12; // kanonens utgångsfart (justeras i banan om det behövs)
 
