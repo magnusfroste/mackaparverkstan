@@ -45,6 +45,7 @@ body {
   align-items: center;
   gap: 12px;
   min-height: 0;
+  padding-left: 78px; /* Kottens horn: 80 x 80 px uppe till vanster ska vara tomt */
 }
 
 .vanster { display: flex; align-items: baseline; gap: 9px; min-width: 0; }
