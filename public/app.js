@@ -10,7 +10,12 @@
   const { Engine, World, Bodies, Body, Composite, Constraint, Events } = Matter;
 
   // Anonyma siffror till skolappar.org (kotten.js) – appen fungerar utan.
-  const rapport = (namn, värde) => window.skolappar?.event(namn, värde);
+  // app.js körs medan sidan läses in, före kotten.js (defer): det som rapporteras då
+  // (första banans round_start och level) väntar tills sidan är inläst.
+  const rapport = (namn, värde) => {
+    if (window.skolappar || document.readyState !== "loading") return window.skolappar?.event(namn, värde);
+    document.addEventListener("DOMContentLoaded", () => window.skolappar?.event(namn, värde));
+  };
 
   let KANON_FART = 12; // kanonens utgångsfart (justeras i banan om det behövs)
 
@@ -1101,7 +1106,7 @@
     S.lage = "klar";
     S.klarTid = performance.now();
     LJUD.klar();
-    rapport("round_done");
+    rapport("round_done", 100);
     ritaHUD();
   }
 
