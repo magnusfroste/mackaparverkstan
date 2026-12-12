@@ -1,10 +1,28 @@
 # Mackapärverkstan
 
-En uppgift, några fasta saker och en låda full av prylar. Barnet placerar saker på
-planen, trycker **Spela** och ser om kedjan löser uppdraget – och ändrar tills den gör det.
+En uppgift, några fasta saker och en låda full av prylar. Bygg en kedja av plankor, studsmattor, kanoner och fläktar och tryck på Spela – löser kedjan uppdraget?
 
-Fysikpussel i The Incredible Machine-anda för barn 7–12 år. Ren HTML/CSS/JS,
-ingen inloggning, inga cookies, inga tredjepartsanrop i drift.
+![Mackapärverkstan](public/kort.png)
+
+**Spela:** https://mackaparverkstan.skolappar.org · **På Skolappar:** [skolappar.org/app/mackaparverkstan](https://www.skolappar.org/app/mackaparverkstan) · öppen källkod (MIT)
+
+## Om appen
+
+Varje bana har ett uppdrag, några fasta saker och en låda med prylar. Barnet väljer en pryl, sätter den på planen, vrider den och trycker Spela – och ser vad som händer. Går det inte är det bara att flytta och prova igen. Fem uppdrag som blir svårare (planka, studsmatta, nål, kanon, och till sist kanon plus studsmatta i samma kedja) och en fri verkstad där man bygger vad man vill av alla prylar.
+
+Passar barn 7–12 år, iPad eller mobil. Inget att installera, inga köp, ingen inloggning, inga cookies.
+
+Koppling till Lgr22: Teknik, åk 4–6 – ”Egna konstruktioner där man använder mekanismer, elektriska kopplingar samt hållfasta och stabila strukturer.” Varje bana är en egen konstruktion som prövas och ändras tills den håller.
+
+## Läroplanen
+
+Mackapärverkstan följer Lgr22 och tränar det här centrala innehållet:
+
+- **Teknik, åk 7–9 – Arbetsmetoder för utveckling av tekniska lösningar:** Teknikutvecklingsarbetets olika faser: identifiering av behov, undersökning, förslag till lösningar, konstruktion och utprövning. Hur faserna i arbetsprocessen samverkar i det egna arbetet och i teknikutvecklingsarbeten i samhället, till exempel inom arkitektur och kollektivtrafik. (TK.7-9.3.1)
+
+## Om Skolappar
+
+Mackapärverkstan är en av apparna på [Skolappar](https://www.skolappar.org) – enkla pedagogiska appar som föräldrar bygger för att göra lärande tillgängligt för alla barn. Apparna följer svensk läroplan (Lgr22), är gratis att använda och är öppen källkod. Mackapärverkstan körs på [Shipholm](https://shipholm.com), som driftar appar på servrar i EU.
 
 ## Så funkar det
 
@@ -49,31 +67,12 @@ docker run -p 8080:8080 mackaparverkstan
 Drift: nginx:1.27-alpine, port 8080, healthcheck mot `/`.
 Bilder och og: `python3 make_assets.py` (PIL, Fredoka lokalt).
 
-## Play it
+## Bygg en egen app
 
-**https://mackaparverkstan.skolappar.org/** – free, no account, works on a tablet, a phone and a computer.
-In the catalogue: https://www.skolappar.org/app/9c37be73-e3c9-4a0a-87f0-6987919a5bde
+Koppla din AI-agent (Claude, ChatGPT, Cursor med flera) till `https://www.skolappar.org/mcp`. Agenten får byggguiden, färdiga startmallar, maskoten Kotten och kontrollerna, och den skickar in den färdiga appen för granskning.
 
-> En uppgift, några fasta saker och en låda full av prylar. Bygg en kedja av plankor, studsmattor, kanoner och fläktar och tryck på Spela – löser kedjan uppdraget?
+Appen kan publiceras var som helst med en publik https-adress. [Shipholm](https://shipholm.com) är gjort för det: agenten publicerar i ett steg, varje push till `main` blir en ny version och appen körs i Europa.
 
-## About Skolappar
+## Licens
 
-[Skolappar](https://www.skolappar.org) (formerly skolappar.com) is a free catalogue of learning apps for
-children, made by parents who build apps for their own children with their AI agents. The apps are open
-source: free to play, free to share and free to build on.
-
-## Build your own
-
-Connect your AI agent (Claude, ChatGPT, Hermes, Cursor …) to **`https://www.skolappar.org/mcp`**. It gets the
-build guide, ready-made starters, Kotten the mascot and the checks, and it submits the finished app for review.
-
-Publish the app wherever you like:
-
-- **[Shipholm](https://shipholm.com)** is made for it – your agent publishes in one step, a push to `main` is
-  the deploy, it runs in Europe and small apps are free. It also gives the app recorded Swedish voices,
-  pictures in Skolappar's style and AI of its own.
-- **Vercel, Netlify** or any other web host works just as well – Skolappar only needs a public https address.
-
-## License
-
-MIT – free to use, share and change. See [LICENSE](LICENSE).
+Koden är öppen källkod under MIT-licensen – se [LICENSE](LICENSE).
